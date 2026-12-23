@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Budget Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <p class="eyebrow">Personal finance</p>
+        <h1>Budget Tracker</h1>
+        <p class="intro">
+          Add income and expenses, then see your balance at a glance. Your
+          entries stay saved in this browser.
+        </p>
+      </header>
+
+      <section class="summary" aria-label="Budget summary">
+        <article class="card card-income">
+          <h2>Total Income</h2>
+          <p id="total-income">£0.00</p>
+        </article>
+        <article class="card card-expenses">
+          <h2>Total Expenses</h2>
+          <p id="total-expenses">£0.00</p>
+        </article>
+        <article class="card card-balance">
+          <h2>Current Balance</h2>
+          <p id="current-balance">£0.00</p>
+        </article>
+      </section>
+
+      <main class="layout">
+        <section class="panel">
+          <h2>Add an entry</h2>
+          <form id="entry-form" novalidate>
+            <fieldset class="type-toggle">
+              <legend>Type</legend>
+              <label>
+                <input type="radio" name="type" value="income" checked />
+                Income
+              </label>
+              <label>
+                <input type="radio" name="type" value="expense" />
+                Expense
+              </label>
+            </fieldset>
+
+            <label for="description">Description</label>
+            <input
+              type="text"
+              id="description"
+              name="description"
+              maxlength="80"
+              placeholder="e.g. Weekly shop"
+              required
+            />
+
+            <label for="amount">Amount (£)</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+              required
+            />
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills</option>
+              <option value="Fun">Fun</option>
+              <option value="Salary">Salary</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required />
+
+            <p id="form-error" class="form-error" hidden></p>
+
+            <button type="submit" class="btn btn-primary">Add entry</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="list-header">
+            <h2>Your entries</h2>
+            <button type="button" id="clear-all" class="btn btn-danger">
+              Clear all
+            </button>
+          </div>
+
+          <div class="filters">
+            <div class="filter-group" role="group" aria-label="Filter by type">
+              <button type="button" class="filter-btn is-active" data-filter="all">
+                All
+              </button>
+              <button type="button" class="filter-btn" data-filter="income">
+                Income
+              </button>
+              <button type="button" class="filter-btn" data-filter="expense">
+                Expenses
+              </button>
+            </div>
+
+            <label class="category-filter" for="category-filter">
+              Category
+              <select id="category-filter">
+                <option value="all">All categories</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Fun">Fun</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="empty-message" class="empty-message">
+            No entries yet. Add your first one using the form.
+          </p>
+          <ul id="entry-list" class="entry-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
